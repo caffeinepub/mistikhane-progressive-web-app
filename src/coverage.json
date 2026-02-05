@@ -1,0 +1,136 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-05T19:50:20.679Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Implement a frontend internationalization (i18n) system that can translate all user-facing UI strings in the app, with initial support for Turkish (tr) and English (en), and allow switching languages at runtime without a page reload.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/i18n/types.ts",
+          "frontend/src/i18n/translations/en.ts",
+          "frontend/src/i18n/translations/tr.ts",
+          "frontend/src/i18n/index.ts",
+          "frontend/src/i18n/I18nProvider.tsx",
+          "frontend/src/hooks/useI18n.ts",
+          "frontend/src/App.tsx",
+          "frontend/src/components/Header.tsx",
+          "frontend/src/components/Footer.tsx",
+          "frontend/src/components/OfflineIndicator.tsx",
+          "frontend/src/components/PermissionDialog.tsx",
+          "frontend/src/components/AnalysisLoadingAnimation.tsx",
+          "frontend/src/components/NiyetTavsani.tsx",
+          "frontend/src/pages/Homepage.tsx",
+          "frontend/src/pages/HoroscopeSection.tsx",
+          "frontend/src/pages/PalmReadingSection.tsx",
+          "frontend/src/pages/CoffeeReadingSection.tsx",
+          "frontend/src/pages/NameAnalysisSection.tsx",
+          "frontend/src/pages/TarotReadingSection.tsx",
+          "frontend/src/pages/InteractiveTarotReadingSection.tsx",
+          "frontend/src/pages/StarChartSection.tsx",
+          "frontend/src/pages/DreamInterpretationSection.tsx",
+          "frontend/src/pages/FrekansHaneSection.tsx",
+          "frontend/src/pages/MiniGamesSection.tsx",
+          "frontend/src/components/games/SymbolMatchingGame.tsx",
+          "frontend/src/components/games/SpiritualGardenGame.tsx",
+          "frontend/src/components/games/EnergyCollectionGame.tsx",
+          "frontend/src/components/games/FlowEnergyGame.tsx",
+          "frontend/src/components/games/TouchDisperseMistGame.tsx",
+          "frontend/src/components/games/SymbolMeditationGame.tsx",
+          "frontend/src/components/games/LightRitualGame.tsx",
+          "frontend/src/components/games/MoonPhaseGame.tsx",
+          "frontend/src/components/games/SilentExplorationGame.tsx",
+          "frontend/src/pages/RuhaniRehberlikSection.tsx",
+          "frontend/src/pages/spiritual/DailyMessageSection.tsx",
+          "frontend/src/pages/spiritual/AngelCardsSection.tsx",
+          "frontend/src/pages/spiritual/ChakraAnalysisSection.tsx",
+          "frontend/src/pages/spiritual/MoonCalendarSection.tsx",
+          "frontend/src/pages/spiritual/FateWheelSection.tsx",
+          "frontend/src/pages/spiritual/AuraReadingSection.tsx",
+          "frontend/src/pages/spiritual/LoveMessageSection.tsx",
+          "frontend/src/pages/spiritual/KarmaDebtSection.tsx",
+          "frontend/src/pages/RuhHaritamSection.tsx",
+          "frontend/src/pages/PersonalAstrologyTimelineSection.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/i18n/types.ts",
+          "frontend/src/i18n/translations/en.ts",
+          "frontend/src/i18n/translations/tr.ts",
+          "frontend/src/i18n/index.ts",
+          "frontend/src/i18n/I18nProvider.tsx",
+          "frontend/src/hooks/useI18n.ts",
+          "frontend/src/App.tsx",
+          "frontend/src/components/Header.tsx",
+          "frontend/src/components/Footer.tsx",
+          "frontend/src/components/OfflineIndicator.tsx",
+          "frontend/src/components/PermissionDialog.tsx",
+          "frontend/src/pages/Homepage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Add a language toggle control in the top-right area of the app header that switches between Turkish (TR) and English (EN) instantly.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Header.tsx",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Header.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Persist the user’s selected language locally so that on returning/reopening the app, the previously selected language is restored automatically.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/i18n/I18nProvider.tsx",
+          "frontend/src/i18n/index.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/i18n/I18nProvider.tsx",
+          "frontend/src/i18n/index.ts"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/frontend/canister.yaml",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/components/Footer.tsx",
+    "frontend/src/components/Header.tsx",
+    "frontend/src/components/OfflineIndicator.tsx",
+    "frontend/src/components/PermissionDialog.tsx",
+    "frontend/src/hooks/useI18n.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/i18n/I18nProvider.tsx",
+    "frontend/src/i18n/index.ts",
+    "frontend/src/i18n/translations/en.ts",
+    "frontend/src/i18n/translations/tr.ts",
+    "frontend/src/i18n/types.ts",
+    "frontend/src/pages/Homepage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

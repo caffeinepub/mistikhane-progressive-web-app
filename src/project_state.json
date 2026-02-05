@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Add in-app multi-language support with an instant language switch button in the top-right, initially supporting Turkish and English.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-a-frontend-internationalization-i18n-system-that-can-translate-all-user-facing-ui-strings-in-the-app-with-initial-support-for-turkish-tr-and-english-en-and-allow-switching-languages-at-runtime-without-a-page-reload",
+      "title": "Implement a frontend internationalization (i18n) system that can translate all user-facing UI strings in the app, with initial support for Turkish (tr) and English (en), and allow switching languages at runtime without a page reload.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-language-toggle-control-in-the-top-right-area-of-the-app-header-that-switches-between-turkish-tr-and-english-en-instantly",
+      "title": "Add a language toggle control in the top-right area of the app header that switches between Turkish (TR) and English (EN) instantly.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-persist-the-user-s-selected-language-locally-so-that-on-returning-reopening-the-app-the-previously-selected-language-is-restored-automatically",
+      "title": "Persist the user’s selected language locally so that on returning/reopening the app, the previously selected language is restored automatically.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Add a top-right language toggle button to instantly switch the entire app UI between Turkish and English (start with English support).",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Add instant Turkish/English language toggle (top-right) for entire app UI",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
