@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 3,
-  "summary": "Add in-app multi-language support with an instant language switch button in the top-right, initially supporting Turkish and English.",
+  "projectStateVersion": 5,
+  "summary": "Add in-app multi-language support with an instant language switcher in the top-right, using a dropdown menu selector, initially supporting Turkish and English.",
   "architectural_notes": [],
   "known_issues": [],
   "isFixRequest": false,
@@ -29,12 +29,34 @@
         "REQ-3"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-language-toggle-button-in-frontend-src-components-header-tsx-with-a-top-right-dropdown-language-selector-that-lets-the-user-choose-between-turkish-tr-and-english-en-the-dropdown-trigger-must-remain-in-the-top-right-area-of-the-header-desktop-and-mobile",
+      "title": "Replace the current language toggle button in `frontend/src/components/Header.tsx` with a top-right dropdown language selector that lets the user choose between Turkish (TR) and English (EN). The dropdown trigger must remain in the top-right area of the header (desktop and mobile).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-all-user-facing-text-associated-with-the-dropdown-language-selector-in-the-header-is-localized-via-the-existing-i18n-system-do-not-hardcode-mixed-language-tooltips-titles-like-the-current-implementation",
+      "title": "Ensure all user-facing text associated with the dropdown language selector in the header is localized via the existing i18n system (do not hardcode mixed-language tooltips/titles like the current implementation).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
     {
       "id": "AR-1",
       "summary": "Add a top-right language toggle button to instantly switch the entire app UI between Turkish and English (start with English support).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Change the top-right language switch control from a simple toggle to a dropdown (açılır) menu language selector.",
       "reqIds": [],
       "status": "pending"
     }

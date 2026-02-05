@@ -1,6 +1,6 @@
 {
   "frontend/src/App.tsx": "Main application component wrapped with I18nProvider to enable instant language switching across all pages and components without reload.",
-  "frontend/src/components/Header.tsx": "Navigation header with language toggle button in top-right corner (desktop and mobile) using Languages icon, displaying current language and switching between TR/EN on click with all section labels translated.",
+  "frontend/src/components/Header.tsx": "Navigation header with dropdown language selector in top-right corner (desktop and mobile) using DropdownMenu component, displaying TR/EN options with checkmark for active language and all section labels translated.",
   "frontend/src/components/Footer.tsx": "Footer component with translated privacy policy link text using i18n t() function.",
   "frontend/src/pages/HoroscopeSection.tsx": "Horoscope section displaying all 12 zodiac signs with individual sign detail pages showing daily/weekly/monthly readings in unified single commentary windows with flowing paragraph-style content, automatic AI-driven tone selection, automatic refresh system, and redesigned mystical gradient buttons with no user feedback system.",
   "frontend/src/pages/PalmReadingSection.tsx": "Palm reading page with realistic image-driven analysis displaying results as a single unified narrative paragraph combining all life aspects (Aşk, Sağlık, Aile, Kariyer, Para) with smooth fade-in animation and mystical background.",
@@ -64,8 +64,8 @@
   "frontend/src/pages/RuhHaritamSection.tsx": "Soul Map section with mood-based personalized recommendations and energy graph, now including quick access button to navigate to the new Personal Astrology Timeline feature.",
   "frontend/src/pages/PersonalAstrologyTimelineSection.tsx": "New page component for Personal Astrology Timeline feature allowing users to input birth information (date, time, location) and generate personalized astrology timeline with energy waves, planetary transits, and major periods visualization.",
   "frontend/src/i18n/types.ts": "TypeScript type definitions for i18n system including Language union type ('tr' | 'en'), TranslationDictionary interface, and I18nContextValue interface.",
-  "frontend/src/i18n/translations/tr.ts": "Complete Turkish translation dictionary covering all UI strings including header, footer, homepage, offline indicator, permission dialog, and common terms.",
-  "frontend/src/i18n/translations/en.ts": "Complete English translation dictionary mirroring Turkish translations with accurate English equivalents for all UI strings.",
+  "frontend/src/i18n/translations/tr.ts": "Complete Turkish translation dictionary with new languageSelector key for header dropdown aria-label covering all UI strings.",
+  "frontend/src/i18n/translations/en.ts": "Complete English translation dictionary with new languageSelector key for header dropdown aria-label mirroring Turkish translations.",
   "frontend/src/i18n/index.ts": "Central i18n module exporting translation resources, default language constant ('tr'), localStorage key, and helper functions for getting/setting stored language and retrieving translations with fallback logic.",
   "frontend/src/i18n/I18nProvider.tsx": "React context provider component managing current language state with localStorage persistence and exposing t() translation function that triggers re-render on language change.",
   "frontend/src/hooks/useI18n.ts": "Custom React hook providing access to i18n context (language, setLanguage, t function) for use throughout the application."

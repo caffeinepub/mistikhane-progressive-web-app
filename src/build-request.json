@@ -1,79 +1,59 @@
 {
   "kind": "build_request",
-  "title": "Add instant Turkish/English language toggle (top-right) for entire app UI",
+  "title": "Convert top-right language toggle into a dropdown selector in the header",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-1",
-      "text": "Implement a frontend internationalization (i18n) system that can translate all user-facing UI strings in the app, with initial support for Turkish (tr) and English (en), and allow switching languages at runtime without a page reload.",
+      "id": "REQ-4",
+      "text": "Replace the current language toggle button in `frontend/src/components/Header.tsx` with a top-right dropdown language selector that lets the user choose between Turkish (TR) and English (EN). The dropdown trigger must remain in the top-right area of the header (desktop and mobile).",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "recent-9",
-          "recent-10",
-          "recent-12"
+          "msg-6",
+          "msg-8"
         ],
         "quotes": [
-          "Uygulamada çoklu dil butonu istiyorum bu buton ile uygulama içerisinde herşey seçilen dil ile gösterilecek. Öncelik olarak ingilizce dilini ekleyelim",
-          "anında değişsin sağ üst köşede olsun buton",
-          "evet"
+          "Çeviri butonu açılır şekilde olsun ve sağ en üstte olsun",
+          "oluştur"
         ]
       },
       "acceptanceCriteria": [
-        "The app has a single source of truth for the current language (e.g., context/provider) that triggers immediate UI re-render on change (no refresh required).",
-        "Both Turkish and English translations exist for all visible UI text strings currently hard-coded in components/pages (navigation labels, headings, buttons, helper text, empty states, errors, progress labels, etc.).",
-        "No user-facing UI text is left hardcoded in Turkish-only; switching to English produces English text across all sections/pages, including mini-games and spiritual subsections.",
-        "The i18n layer is used consistently via a translation function/component (e.g., t('key')) rather than ad-hoc conditionals scattered across files."
+        "On desktop, the language control is displayed at the top-right of the header and opens a dropdown menu when clicked/tapped.",
+        "On mobile, the language control is displayed at the top-right of the header area (the existing mobile header row) and opens the same dropdown behavior.",
+        "The dropdown contains exactly two options: TR and EN.",
+        "Selecting TR calls `setLanguage('tr')`; selecting EN calls `setLanguage('en')`.",
+        "The currently active language is visually indicated in the dropdown (e.g., checkmark or active styling).",
+        "The language change applies immediately across the app without a page reload (existing i18n behavior preserved)."
       ]
     },
     {
-      "id": "REQ-2",
-      "text": "Add a language toggle control in the top-right area of the app header that switches between Turkish (TR) and English (EN) instantly.",
+      "id": "REQ-5",
+      "text": "Ensure all user-facing text associated with the dropdown language selector in the header is localized via the existing i18n system (do not hardcode mixed-language tooltips/titles like the current implementation).",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "recent-10"
+          "msg-6"
         ],
         "quotes": [
-          "anında değişsin sağ üst köşede olsun buton"
+          "Çeviri butonu açılır şekilde olsun ve sağ en üstte olsun"
         ]
       },
       "acceptanceCriteria": [
-        "A visible, clickable language toggle is present in the header’s top-right area on both desktop and mobile layouts.",
-        "Toggling updates the full UI language immediately without navigation or reload.",
-        "The toggle clearly indicates the current/next language (e.g., shows \"TR\"/\"EN\" or \"Türkçe\"/\"English\").",
-        "Header navigation section labels switch languages along with the rest of the UI."
-      ]
-    },
-    {
-      "id": "REQ-3",
-      "text": "Persist the user’s selected language locally so that on returning/reopening the app, the previously selected language is restored automatically.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "recent-9",
-          "recent-10"
-        ],
-        "quotes": [
-          "Uygulamada çoklu dil butonu istiyorum...",
-          "anında değişsin sağ üst köşede olsun buton"
-        ]
-      },
-      "acceptanceCriteria": [
-        "After selecting a language, refreshing the page or reopening the app keeps the selected language.",
-        "If no prior selection exists, the app uses a deterministic default (documented in code) and the toggle still works."
+        "No header language selector tooltip/title/help text is hardcoded in a single language; it uses the existing `t(...)` translation mechanism.",
+        "If a label is not needed (e.g., icon + TR/EN), omit the extra text rather than adding non-localized strings.",
+        "Keyboard accessibility works: the dropdown trigger is focusable and the menu can be navigated/selected via keyboard."
       ]
     }
   ],
   "constraints": [
-    "Do not edit any files under frontend/src/components/ui (Shadcn components); compose them instead.",
-    "Do not modify immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx.",
-    "Backend architecture must remain unchanged (single Motoko actor); do not add backend work unless strictly required for language switching."
+    "Do not modify any files under `frontend/src/components/ui` (compose existing shadcn components instead).",
+    "Do not change the i18n storage key or persistence behavior (continue using the existing localStorage-based persistence).",
+    "Backend must remain unchanged (no Motoko changes required)."
   ],
   "nonGoals": [
-    "Adding more languages beyond Turkish and English.",
-    "Server-side translation, external translation APIs, or automatic language detection via third-party services.",
-    "Translating static legal documents in frontend/public (e.g., privacy-policy.html) unless explicitly requested."
+    "Adding additional languages beyond Turkish (tr) and English (en).",
+    "Changing the overall header navigation structure or section routing.",
+    "Redesigning the i18n system or translation dictionary structure beyond what is required for the dropdown’s user-facing strings."
   ],
   "imageRequirements": {
     "required": [],

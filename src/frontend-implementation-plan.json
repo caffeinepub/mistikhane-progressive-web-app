@@ -1,279 +1,50 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Add app-wide Turkish/English i18n with instant header language toggle and persistence",
+  "title": "Header language toggle dropdown (TR/EN) with localized strings",
   "requirements": [
     {
-      "id": "REQ-1",
-      "summary": "Add a centralized i18n layer (TR/EN) and migrate all user-facing UI strings to use a consistent translation function with runtime switching (no reload).",
+      "id": "REQ-4",
+      "summary": "Replace the header language toggle buttons with a top-right dropdown selector (TR/EN) for both desktop and mobile header rows.",
       "acceptanceCriteria": [
-        "The app has a single source of truth for the current language (e.g., context/provider) that triggers immediate UI re-render on change (no refresh required).",
-        "Both Turkish and English translations exist for all visible UI text strings currently hard-coded in components/pages (navigation labels, headings, buttons, helper text, empty states, errors, progress labels, etc.).",
-        "No user-facing UI text is left hardcoded in Turkish-only; switching to English produces English text across all sections/pages, including mini-games and spiritual subsections.",
-        "The i18n layer is used consistently via a translation function/component (e.g., t('key')) rather than ad-hoc conditionals scattered across files."
+        "On desktop, the language control is displayed at the top-right of the header and opens a dropdown menu when clicked/tapped.",
+        "On mobile, the language control is displayed at the top-right of the header area (the existing mobile header row) and opens the same dropdown behavior.",
+        "The dropdown contains exactly two options: TR and EN.",
+        "Selecting TR calls `setLanguage('tr')`; selecting EN calls `setLanguage('en')`.",
+        "The currently active language is visually indicated in the dropdown (e.g., checkmark or active styling).",
+        "The language change applies immediately across the app without a page reload (existing i18n behavior preserved)."
       ],
       "file_operations": [
         {
-          "path": "frontend/src/i18n/types.ts",
-          "operation": "create",
-          "description": "Create shared i18n types (e.g., Language union, translation dictionary shape) to keep i18n usage consistent across the app."
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Replace the current desktop and mobile language toggle Buttons with a shared dropdown language selector UI rendered in the same top-right positions. Use the shadcn-ui DropdownMenu components (e.g., DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem) composed with the existing Button to provide click/tap + keyboard-accessible menu behavior; visually indicate the active language (e.g., check icon or active styling) and ensure selecting TR/EN calls setLanguage('tr')/setLanguage('en'). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Localize any user-facing strings associated with the header language dropdown and ensure keyboard accessibility is preserved.",
+      "acceptanceCriteria": [
+        "No header language selector tooltip/title/help text is hardcoded in a single language; it uses the existing `t(...)` translation mechanism.",
+        "If a label is not needed (e.g., icon + TR/EN), omit the extra text rather than adding non-localized strings.",
+        "Keyboard accessibility works: the dropdown trigger is focusable and the menu can be navigated/selected via keyboard."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Remove the current hardcoded mixed-language title/tooltip on the language control and replace with localized strings via t(...), or omit the title entirely if not needed. Add localized aria-label or screen-reader-only text for the dropdown trigger if necessary, while relying on shadcn-ui DropdownMenu keyboard interactions for navigation/selection. Verify the component's usage instructions before implementing."
         },
         {
           "path": "frontend/src/i18n/translations/en.ts",
-          "operation": "create",
-          "description": "Add English translation dictionary covering all current user-facing strings (navigation, pages, dialogs, games, empty states, errors, progress labels)."
+          "operation": "modify",
+          "description": "Add/adjust translation keys needed for the header language dropdown’s user-facing strings (e.g., language selector aria-label and/or menu label if used) so Header.tsx can use t(...) instead of hardcoded text."
         },
         {
           "path": "frontend/src/i18n/translations/tr.ts",
-          "operation": "create",
-          "description": "Add Turkish translation dictionary covering all current user-facing strings (mirroring EN keys 1:1)."
-        },
-        {
-          "path": "frontend/src/i18n/index.ts",
-          "operation": "create",
-          "description": "Export translation resources and helper utilities (e.g., key lookup, fallback behavior) for a single i18n import surface."
-        },
-        {
-          "path": "frontend/src/i18n/I18nProvider.tsx",
-          "operation": "create",
-          "description": "Implement an i18n React context/provider that stores current language in state and exposes a stable t(key) translation function that triggers re-render on language change."
-        },
-        {
-          "path": "frontend/src/hooks/useI18n.ts",
-          "operation": "create",
-          "description": "Create a hook that exposes { language, setLanguage, t } from I18nProvider to ensure consistent access to the i18n layer throughout the UI."
-        },
-        {
-          "path": "frontend/src/App.tsx",
           "operation": "modify",
-          "description": "Wrap the app UI tree with the I18nProvider (inside existing providers) so all pages/components can re-render instantly when language changes."
-        },
-        {
-          "path": "frontend/src/components/Header.tsx",
-          "operation": "modify",
-          "description": "Replace all navigation labels and any other header text with i18n keys via t('...') so the header switches languages instantly."
-        },
-        {
-          "path": "frontend/src/components/Footer.tsx",
-          "operation": "modify",
-          "description": "Replace footer link label(s) and any visible footer text with i18n keys via t('...')."
-        },
-        {
-          "path": "frontend/src/components/OfflineIndicator.tsx",
-          "operation": "modify",
-          "description": "Translate all offline/online banners, progress, and sync messaging using t('...') so status UI switches languages instantly."
-        },
-        {
-          "path": "frontend/src/components/PermissionDialog.tsx",
-          "operation": "modify",
-          "description": "Translate all permission dialog titles, descriptions, button labels, and error/help text using the i18n translation function."
-        },
-        {
-          "path": "frontend/src/components/AnalysisLoadingAnimation.tsx",
-          "operation": "modify",
-          "description": "Translate loading/progress stage labels and any helper text using i18n keys (including dynamic stage strings passed in)."
-        },
-        {
-          "path": "frontend/src/components/NiyetTavsani.tsx",
-          "operation": "modify",
-          "description": "Move all visible UI labels/instructions and cooldown messaging to i18n (and ensure the intention phrase list has TR and EN variants under i18n)."
-        },
-        {
-          "path": "frontend/src/pages/Homepage.tsx",
-          "operation": "modify",
-          "description": "Translate hero title/subtitle, section cards (title/description/CTA), decorative text, and any other visible strings via t('...')."
-        },
-        {
-          "path": "frontend/src/pages/HoroscopeSection.tsx",
-          "operation": "modify",
-          "description": "Translate all headings, tab labels, button labels, permission prompts, empty/loading states, and modal/dialog strings via t('...')."
-        },
-        {
-          "path": "frontend/src/pages/PalmReadingSection.tsx",
-          "operation": "modify",
-          "description": "Translate all user-facing UI strings (headers, instructions, buttons, validations, errors, empty states) using t('...')."
-        },
-        {
-          "path": "frontend/src/pages/CoffeeReadingSection.tsx",
-          "operation": "modify",
-          "description": "Translate all headings, instructions, validation errors, buttons, and helper text using t('...') and ensure no Turkish-only strings remain."
-        },
-        {
-          "path": "frontend/src/pages/NameAnalysisSection.tsx",
-          "operation": "modify",
-          "description": "Translate analysis type labels, input labels/placeholders, button labels, progress/loading text, and results section titles using t('...')."
-        },
-        {
-          "path": "frontend/src/pages/TarotReadingSection.tsx",
-          "operation": "modify",
-          "description": "Translate camera/gallery flow UI strings, permission/help text, validation errors, and results UI using t('...')."
-        },
-        {
-          "path": "frontend/src/pages/InteractiveTarotReadingSection.tsx",
-          "operation": "modify",
-          "description": "Translate all UI strings in the interactive tarot flow (instructions, buttons, headings, errors, empty/loading states) using t('...')."
-        },
-        {
-          "path": "frontend/src/pages/StarChartSection.tsx",
-          "operation": "modify",
-          "description": "Translate all headings, labels, button text, info sections, and any alert/validation strings using t('...') (replace any browser alert text with translated UI messaging where feasible)."
-        },
-        {
-          "path": "frontend/src/pages/DreamInterpretationSection.tsx",
-          "operation": "modify",
-          "description": "Translate headings, instructions, placeholders, category labels, button text, loading/progress text, and error states using t('...')."
-        },
-        {
-          "path": "frontend/src/pages/FrekansHaneSection.tsx",
-          "operation": "modify",
-          "description": "Translate frequency selection UI, duration labels, tooltips, usage tips, timers, and control labels using t('...')."
-        },
-        {
-          "path": "frontend/src/pages/MiniGamesSection.tsx",
-          "operation": "modify",
-          "description": "Translate mini-games menu title, game names/descriptions, and navigation controls using t('...') so the mini-games section is fully bilingual."
-        },
-        {
-          "path": "frontend/src/components/games/SymbolMatchingGame.tsx",
-          "operation": "modify",
-          "description": "Translate all in-game UI (start/back buttons, scoring labels, instructions, prompts, win/lose text) using t('...')."
-        },
-        {
-          "path": "frontend/src/components/games/SpiritualGardenGame.tsx",
-          "operation": "modify",
-          "description": "Translate all in-game UI labels, task text UI chrome, tooltips, and buttons using t('...') (keep any user-generated content untouched)."
-        },
-        {
-          "path": "frontend/src/components/games/EnergyCollectionGame.tsx",
-          "operation": "modify",
-          "description": "Translate all in-game UI strings (score, instructions, prompts) using t('...')."
-        },
-        {
-          "path": "frontend/src/components/games/FlowEnergyGame.tsx",
-          "operation": "modify",
-          "description": "Translate any visible UI text (instructions, controls, overlays) using t('...')."
-        },
-        {
-          "path": "frontend/src/components/games/TouchDisperseMistGame.tsx",
-          "operation": "modify",
-          "description": "Translate any visible UI text (instructions, overlays, back button labels) using t('...')."
-        },
-        {
-          "path": "frontend/src/components/games/SymbolMeditationGame.tsx",
-          "operation": "modify",
-          "description": "Translate meditation UI strings (start/stop, instructions, timer labels, prompts) using t('...')."
-        },
-        {
-          "path": "frontend/src/components/games/LightRitualGame.tsx",
-          "operation": "modify",
-          "description": "Translate ritual UI labels (instructions, buttons, options) using t('...')."
-        },
-        {
-          "path": "frontend/src/components/games/MoonPhaseGame.tsx",
-          "operation": "modify",
-          "description": "Translate moon-phase UI strings (phase labels, instructions, timers, controls) using t('...')."
-        },
-        {
-          "path": "frontend/src/components/games/SilentExplorationGame.tsx",
-          "operation": "modify",
-          "description": "Translate any visible UI text (instructions, overlays) using t('...') while preserving the intended 'silent' nature of the game if applicable."
-        },
-        {
-          "path": "frontend/src/pages/RuhaniRehberlikSection.tsx",
-          "operation": "modify",
-          "description": "Translate spiritual menu titles/descriptions, CTA text, and navigation labels using t('...') so all subsections display in the selected language."
-        },
-        {
-          "path": "frontend/src/pages/spiritual/DailyMessageSection.tsx",
-          "operation": "modify",
-          "description": "Translate all UI chrome and ensure the dailyMessages content has both TR and EN variants selected via i18n."
-        },
-        {
-          "path": "frontend/src/pages/spiritual/AngelCardsSection.tsx",
-          "operation": "modify",
-          "description": "Translate all UI strings and ensure any card interpretations/messages are available in TR and EN (or are translated via the i18n content dictionary)."
-        },
-        {
-          "path": "frontend/src/pages/spiritual/ChakraAnalysisSection.tsx",
-          "operation": "modify",
-          "description": "Translate all chakra UI labels, mood options, headings, and helper text using t('...')."
-        },
-        {
-          "path": "frontend/src/pages/spiritual/MoonCalendarSection.tsx",
-          "operation": "modify",
-          "description": "Translate moon calendar UI strings, phase labels, descriptions, and navigation buttons using t('...')."
-        },
-        {
-          "path": "frontend/src/pages/spiritual/FateWheelSection.tsx",
-          "operation": "modify",
-          "description": "Translate wheel UI labels, cooldown messaging, and result text UI chrome using t('...') (provide TR/EN message variants where content is hard-coded)."
-        },
-        {
-          "path": "frontend/src/pages/spiritual/AuraReadingSection.tsx",
-          "operation": "modify",
-          "description": "Translate aura reading UI strings and ensure any aura color labels/messages have TR/EN variants."
-        },
-        {
-          "path": "frontend/src/pages/spiritual/LoveMessageSection.tsx",
-          "operation": "modify",
-          "description": "Translate love message UI strings and ensure message content has TR/EN variants."
-        },
-        {
-          "path": "frontend/src/pages/spiritual/KarmaDebtSection.tsx",
-          "operation": "modify",
-          "description": "Translate karma debt UI labels, headings, and any hard-coded explanatory text using t('...')."
-        },
-        {
-          "path": "frontend/src/pages/RuhHaritamSection.tsx",
-          "operation": "modify",
-          "description": "Translate all UI strings in the Ruh Haritam section (menus, prompts, buttons, results headings, empty states, errors) using t('...')."
-        },
-        {
-          "path": "frontend/src/pages/PersonalAstrologyTimelineSection.tsx",
-          "operation": "modify",
-          "description": "Translate all UI strings in the personal astrology timeline flow (form labels, help text, progress states, results headings, errors) using t('...')."
-        }
-      ]
-    },
-    {
-      "id": "REQ-2",
-      "summary": "Add a top-right header language toggle (TR/EN) that switches the entire UI instantly on desktop and mobile.",
-      "acceptanceCriteria": [
-        "A visible, clickable language toggle is present in the header’s top-right area on both desktop and mobile layouts.",
-        "Toggling updates the full UI language immediately without navigation or reload.",
-        "The toggle clearly indicates the current/next language (e.g., shows \"TR\"/\"EN\" or \"Türkçe\"/\"English\").",
-        "Header navigation section labels switch languages along with the rest of the UI."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/Header.tsx",
-          "operation": "modify",
-          "description": "Add a language toggle control positioned in the header’s top-right area for both desktop and mobile layouts; use existing composed shadcn Button (do not edit frontend/src/components/ui) and wire it to setLanguage from the i18n hook for instant switching."
-        },
-        {
-          "path": "frontend/src/index.css",
-          "operation": "modify",
-          "description": "Add/adjust minimal utility-friendly global styling (if needed) to ensure the header top-right language toggle is consistently visible and usable across breakpoints without altering shadcn/ui source files."
-        }
-      ]
-    },
-    {
-      "id": "REQ-3",
-      "summary": "Persist the selected language locally and restore it on app load with a deterministic default when none is set.",
-      "acceptanceCriteria": [
-        "After selecting a language, refreshing the page or reopening the app keeps the selected language.",
-        "If no prior selection exists, the app uses a deterministic default (documented in code) and the toggle still works."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/i18n/I18nProvider.tsx",
-          "operation": "modify",
-          "description": "Add local persistence for the language (read on initialization; write on change) using localStorage with a documented deterministic default (e.g., 'tr') when no prior selection exists."
-        },
-        {
-          "path": "frontend/src/i18n/index.ts",
-          "operation": "modify",
-          "description": "Centralize the storage key name and default language constant so persistence behavior is deterministic and easy to audit."
+          "description": "Add/adjust Turkish counterparts for any new header language dropdown translation keys to keep all language-selector-related text localized via t(...)."
         }
       ]
     }

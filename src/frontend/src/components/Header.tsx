@@ -1,6 +1,12 @@
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { useI18n } from '@/hooks/useI18n';
-import { Languages } from 'lucide-react';
+import { Languages, Check } from 'lucide-react';
 
 type Section = 'home' | 'horoscope' | 'palm' | 'coffee' | 'analizler' | 'tarot' | 'starchart' | 'dream' | 'frequency' | 'minigames' | 'ruhani-rehberlik' | 'ruh-haritam' | 'personal-astrology-timeline';
 
@@ -26,10 +32,6 @@ export function Header({ currentSection, onSectionChange }: HeaderProps) {
     { id: 'coffee' as Section, labelKey: 'header.sections.coffee', emoji: '☕' },
     { id: 'palm' as Section, labelKey: 'header.sections.palm', emoji: '✋' },
   ];
-
-  const toggleLanguage = () => {
-    setLanguage(language === 'tr' ? 'en' : 'tr');
-  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b-2 border-primary/30 bg-gradient-to-r from-purple-100/95 via-pink-100/95 to-lavender-100/95 backdrop-blur-md shadow-lg">
@@ -65,17 +67,36 @@ export function Header({ currentSection, onSectionChange }: HeaderProps) {
               ))}
             </nav>
 
-            {/* Language Toggle Button */}
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={toggleLanguage}
-              className="ml-2 bg-white/70 border-primary/30 text-gray-800 hover:bg-white hover:border-primary/50 transition-all"
-              title={language === 'tr' ? 'Switch to English' : 'Türkçe\'ye geç'}
-            >
-              <Languages className="h-4 w-4 mr-1" />
-              <span className="font-semibold">{language === 'tr' ? 'EN' : 'TR'}</span>
-            </Button>
+            {/* Language Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="ml-2 bg-white/70 border-primary/30 text-gray-800 hover:bg-white hover:border-primary/50 transition-all"
+                  aria-label={t('header.languageSelector')}
+                >
+                  <Languages className="h-4 w-4 mr-1" />
+                  <span className="font-semibold">{language.toUpperCase()}</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="min-w-[120px]">
+                <DropdownMenuItem
+                  onClick={() => setLanguage('tr')}
+                  className="cursor-pointer flex items-center justify-between"
+                >
+                  <span>Türkçe</span>
+                  {language === 'tr' && <Check className="h-4 w-4 ml-2" />}
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => setLanguage('en')}
+                  className="cursor-pointer flex items-center justify-between"
+                >
+                  <span>English</span>
+                  {language === 'en' && <Check className="h-4 w-4 ml-2" />}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
 
@@ -100,16 +121,36 @@ export function Header({ currentSection, onSectionChange }: HeaderProps) {
             ))}
           </nav>
 
-          {/* Mobile Language Toggle */}
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={toggleLanguage}
-            className="ml-2 bg-white/70 border-primary/30 text-gray-800 hover:bg-white flex-shrink-0"
-          >
-            <Languages className="h-4 w-4 mr-1" />
-            <span className="font-semibold text-xs">{language === 'tr' ? 'EN' : 'TR'}</span>
-          </Button>
+          {/* Mobile Language Dropdown */}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="outline"
+                size="sm"
+                className="ml-2 bg-white/70 border-primary/30 text-gray-800 hover:bg-white flex-shrink-0"
+                aria-label={t('header.languageSelector')}
+              >
+                <Languages className="h-4 w-4 mr-1" />
+                <span className="font-semibold text-xs">{language.toUpperCase()}</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="min-w-[120px]">
+              <DropdownMenuItem
+                onClick={() => setLanguage('tr')}
+                className="cursor-pointer flex items-center justify-between"
+              >
+                <span>Türkçe</span>
+                {language === 'tr' && <Check className="h-4 w-4 ml-2" />}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => setLanguage('en')}
+                className="cursor-pointer flex items-center justify-between"
+              >
+                <span>English</span>
+                {language === 'en' && <Check className="h-4 w-4 ml-2" />}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
     </header>

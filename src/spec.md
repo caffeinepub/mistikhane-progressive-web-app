@@ -1,12 +1,11 @@
 # Specification
 
 ## Summary
-**Goal:** Add an instant, app-wide Turkish/English language switcher in the top-right header that translates all user-facing UI text and persists the user’s selection.
+**Goal:** Replace the header’s language toggle with a top-right dropdown selector for Turkish (TR) and English (EN) that preserves existing i18n behavior and localization.
 
 **Planned changes:**
-- Implement a frontend i18n system with a single source of truth for current language and a consistent translation API (e.g., `t('key')`) used across the app.
-- Create and wire Turkish (tr) and English (en) translation dictionaries covering all existing user-facing UI strings across all sections/pages (including mini-games and spiritual subsections).
-- Add a top-right header language toggle (TR/EN) that switches language instantly on both desktop and mobile without reload/navigation.
-- Persist selected language locally and restore it automatically on subsequent visits; use a deterministic default when no saved choice exists.
+- Update `frontend/src/components/Header.tsx` to replace the current language toggle with a dropdown trigger kept in the top-right of the header on both desktop and mobile.
+- Implement a dropdown menu with exactly two options (TR, EN) that calls `setLanguage('tr')` or `setLanguage('en')` on selection and visually indicates the active language.
+- Ensure any user-facing text related to the language selector (if any) is localized via the existing `t(...)` i18n mechanism, and that the dropdown is keyboard accessible.
 
-**User-visible outcome:** Users can tap/click a TR/EN toggle in the top-right of the header to instantly switch the entire app UI between Turkish and English, and their choice is remembered when they return.
+**User-visible outcome:** Users can open a top-right language dropdown in the header (desktop and mobile) and switch instantly between TR and EN, with the current language clearly indicated.

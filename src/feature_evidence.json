@@ -2,41 +2,8 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-implement-a-frontend-internationalization-i18n-system-that-can-translate-all-user-facing-ui-strings-in-the-app-with-initial-support-for-turkish-tr-and-english-en-and-allow-switching-languages-at-runtime-without-a-page-reload",
-      "featureTitle": "Implement a frontend internationalization (i18n) system that can translate all user-facing UI strings in the app, with initial support for Turkish (tr) and English (en), and allow switching languages at runtime without a page reload.",
-      "files": [
-        "frontend/src/App.tsx",
-        "frontend/src/components/Footer.tsx",
-        "frontend/src/components/Header.tsx",
-        "frontend/src/components/OfflineIndicator.tsx",
-        "frontend/src/components/PermissionDialog.tsx",
-        "frontend/src/hooks/useI18n.ts",
-        "frontend/src/i18n/I18nProvider.tsx",
-        "frontend/src/i18n/index.ts",
-        "frontend/src/i18n/translations/en.ts",
-        "frontend/src/i18n/translations/tr.ts",
-        "frontend/src/i18n/types.ts",
-        "frontend/src/pages/Homepage.tsx"
-      ],
-      "components": [
-        "blob-storage@4.0.0",
-        "camera@1.0.0",
-        "http-outcalls@3.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "authorization@4.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-1"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-add-a-language-toggle-control-in-the-top-right-area-of-the-app-header-that-switches-between-turkish-tr-and-english-en-instantly",
-      "featureTitle": "Add a language toggle control in the top-right area of the app header that switches between Turkish (TR) and English (EN) instantly.",
+      "featureId": "feature-replace-the-current-language-toggle-button-in-frontend-src-components-header-tsx-with-a-top-right-dropdown-language-selector-that-lets-the-user-choose-between-turkish-tr-and-english-en-the-dropdown-trigger-must-remain-in-the-top-right-area-of-the-header-desktop-and-mobile",
+      "featureTitle": "Replace the current language toggle button in `frontend/src/components/Header.tsx` with a top-right dropdown language selector that lets the user choose between Turkish (TR) and English (EN). The dropdown trigger must remain in the top-right area of the header (desktop and mobile).",
       "files": [
         "frontend/src/components/Header.tsx"
       ],
@@ -52,16 +19,17 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-2"
+        "REQ-4"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-persist-the-user-s-selected-language-locally-so-that-on-returning-reopening-the-app-the-previously-selected-language-is-restored-automatically",
-      "featureTitle": "Persist the user’s selected language locally so that on returning/reopening the app, the previously selected language is restored automatically.",
+      "featureId": "feature-ensure-all-user-facing-text-associated-with-the-dropdown-language-selector-in-the-header-is-localized-via-the-existing-i18n-system-do-not-hardcode-mixed-language-tooltips-titles-like-the-current-implementation",
+      "featureTitle": "Ensure all user-facing text associated with the dropdown language selector in the header is localized via the existing i18n system (do not hardcode mixed-language tooltips/titles like the current implementation).",
       "files": [
-        "frontend/src/i18n/I18nProvider.tsx",
-        "frontend/src/i18n/index.ts"
+        "frontend/src/components/Header.tsx",
+        "frontend/src/i18n/translations/en.ts",
+        "frontend/src/i18n/translations/tr.ts"
       ],
       "components": [
         "blob-storage@4.0.0",
@@ -75,7 +43,7 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-3"
+        "REQ-5"
       ],
       "confidence": "high"
     }

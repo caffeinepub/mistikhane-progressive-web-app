@@ -4,6 +4,7 @@ export const en: TranslationDictionary = {
   // Header & Navigation
   header: {
     logo: 'MistikHane',
+    languageSelector: 'Select language',
     sections: {
       ruhaniRehberlik: 'Spiritual Guidance',
       ruhHaritam: 'Soul Map',
