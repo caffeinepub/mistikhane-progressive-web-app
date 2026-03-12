@@ -1,0 +1,28 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-publicly-accessible-app-ads-txt-file-at-the-root-of-the-frontend-public-directory-frontend-public-app-ads-txt-with-the-following-exact-content-google-com-pub-7936595519986908-direct-f08c47fec0942fa0-this-file-must-be-served-statically-at-https-mistikhane-progressive-web-app-cfs-caffeine-xyz-app-ads-txt",
+      "featureTitle": "Create a publicly accessible `app-ads.txt` file at the root of the frontend public directory (`frontend/public/app-ads.txt`) with the following exact content: `google.com, pub-7936595519986908, DIRECT, f08c47fec0942fa0`. This file must be served statically at `https://mistikhane-progressive-web-app-cfs.caffeine.xyz/app-ads.txt`.",
+      "files": [
+        "frontend/public/app-ads.txt",
+        "frontend/public/service-worker.js"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "camera@1.0.0",
+        "http-outcalls@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "authorization@4.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-27T21:22:28.735Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 1,
+    "implemented": 1,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create a publicly accessible `app-ads.txt` file at the root of the frontend public directory (`frontend/public/app-ads.txt`) with the following exact content: `google.com, pub-7936595519986908, DIRECT, f08c47fec0942fa0`. This file must be served statically at `https://mistikhane-progressive-web-app-cfs.caffeine.xyz/app-ads.txt`.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/app-ads.txt",
+          "frontend/public/service-worker.js"
+        ],
+        "matchedFiles": [
+          "frontend/public/app-ads.txt",
+          "frontend/public/service-worker.js"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "build-template/README.md",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/public/app-ads.txt",
+    "frontend/public/service-worker.js",
+    "frontend/src/config.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

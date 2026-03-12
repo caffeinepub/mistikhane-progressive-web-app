@@ -1,0 +1,32 @@
+{
+  "name": "MistikHane",
+  "short_name": "MistikHane",
+  "version": "1.0.0",
+  "description": "Türk mistik fal ve rehberlik uygulaması",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#8B5CF6",
+  "orientation": "portrait",
+  "lang": "tr",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/assets/generated/app-icon.dim_512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/generated/app-icon.dim_512x512.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["lifestyle", "entertainment"],
+  "permissions": [
+    "camera",
+    "storage"
+  ]
+}

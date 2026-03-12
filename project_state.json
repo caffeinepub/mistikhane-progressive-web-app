@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Mistikhane Progressive Web App - Adding app-ads.txt file for Google AdMob verification",
+  "architectural_notes": [
+    "app-ads.txt must be accessible at https://mistikhane-progressive-web-app-cfs.caffeine.xyz/app-ads.txt",
+    "AdMob Publisher ID: pub-7936595519986908, DIRECT relationship with certification authority f08c47fec0942fa0"
+  ],
+  "known_issues": [
+    "Google AdMob could not verify Mistikhane (Android) app due to missing/incorrect app-ads.txt"
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-create-a-publicly-accessible-app-ads-txt-file-at-the-root-of-the-frontend-public-directory-frontend-public-app-ads-txt-with-the-following-exact-content-google-com-pub-7936595519986908-direct-f08c47fec0942fa0-this-file-must-be-served-statically-at-https-mistikhane-progressive-web-app-cfs-caffeine-xyz-app-ads-txt",
+      "title": "Create a publicly accessible `app-ads.txt` file at the root of the frontend public directory (`frontend/public/app-ads.txt`) with the following exact content: `google.com, pub-7936595519986908, DIRECT, f08c47fec0942fa0`. This file must be served statically at `https://mistikhane-progressive-web-app-cfs.caffeine.xyz/app-ads.txt`.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Add app-ads.txt file to the app root for Google AdMob verification with publisher ID pub-7936595519986908",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Mistikhane",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

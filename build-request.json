@@ -1,0 +1,44 @@
+{
+  "kind": "build_request",
+  "title": "Add app-ads.txt file for Google AdMob verification",
+  "projectName": "Mistikhane PWA",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a publicly accessible `app-ads.txt` file at the root of the frontend public directory (`frontend/public/app-ads.txt`) with the following exact content: `google.com, pub-7936595519986908, DIRECT, f08c47fec0942fa0`. This file must be served statically at `https://mistikhane-progressive-web-app-cfs.caffeine.xyz/app-ads.txt`.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-10",
+          "msg-11",
+          "msg-12"
+        ],
+        "quotes": [
+          "google.com, pub-7936595519986908, DIRECT, f08c47fec0942fa0",
+          "https://mistikhane-progressive-web-app-cfs.caffeine.xyz/",
+          "oluştur"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The file `frontend/public/app-ads.txt` exists with exactly one line: `google.com, pub-7936595519986908, DIRECT, f08c47fec0942fa0`",
+        "The file is accessible via GET request at the URL path `/app-ads.txt` with content-type `text/plain`",
+        "No other content or whitespace is added to the file beyond the required line",
+        "The service worker does not intercept or cache this file in a way that would block Google's crawler from fetching the latest version"
+      ]
+    }
+  ],
+  "constraints": [
+    "The app-ads.txt file content must be exactly: `google.com, pub-7936595519986908, DIRECT, f08c47fec0942fa0` — do not alter the publisher ID or any field",
+    "Do not modify any backend logic or existing frontend components"
+  ],
+  "nonGoals": [
+    "Adding any other ad network entries to app-ads.txt",
+    "Modifying the Android app or AdMob SDK integration",
+    "Creating additional ad monetization features"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

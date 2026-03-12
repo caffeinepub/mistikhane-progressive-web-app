@@ -1,0 +1,29 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add app-ads.txt file for Google AdMob verification",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create publicly accessible app-ads.txt file at frontend/public/app-ads.txt with Google AdMob publisher verification content",
+      "acceptanceCriteria": [
+        "The file `frontend/public/app-ads.txt` exists with exactly one line: `google.com, pub-7936595519986908, DIRECT, f08c47fec0942fa0`",
+        "The file is accessible via GET request at the URL path `/app-ads.txt` with content-type `text/plain`",
+        "No other content or whitespace is added to the file beyond the required line",
+        "The service worker does not intercept or cache this file in a way that would block Google's crawler from fetching the latest version"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/app-ads.txt",
+          "operation": "create",
+          "description": "Create app-ads.txt file with the exact content: `google.com, pub-7936595519986908, DIRECT, f08c47fec0942fa0`. This file must contain only this single line with no additional whitespace, comments, or formatting. The file will be served statically from the public directory at the root URL path /app-ads.txt for Google AdMob verification."
+        },
+        {
+          "path": "frontend/public/service-worker.js",
+          "operation": "modify",
+          "description": "Verify that the service worker's caching strategy excludes /app-ads.txt from being cached or intercepted. Ensure the file is served directly from the network without any cache-first or stale-while-revalidate strategies that could prevent Google's crawler from fetching the latest version. If app-ads.txt is currently being cached, add it to the network-first or bypass list."
+        }
+      ]
+    }
+  ]
+}
